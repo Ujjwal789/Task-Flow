@@ -1,0 +1,58 @@
+{% extends "layout.html" %}
+{% block title %}To-Do List{% endblock %}
+{% block content %}
+<div class="container mt-4" style="max-width:700px;">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 style="font-weight:600;margin:0;">My Tasks</h2>
+    <a href="{% url 'add_task_page' %}" class="btn btn-primary">+ Add Task</a>
+  </div>
+
+  {% for task in tasks %}
+  <div class="card mb-3" style="border:1px solid #e0e0e0;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+    <div class="card-body">
+      <h5 class="card-title" style="font-weight:600;">{{ task.title }}</h5>
+      <p class="card-text text-muted">{{ task.description }}</p>
+      {% if task.photo %}
+        <img src="{{ task.photo.url }}" alt="Task Photo" class="img-fluid rounded" style="max-height:200px;">
+      {% endif %}
+    </div>
+    <div class="card-footer d-flex justify-content-between align-items-center" style="background:#f8f9fa;border-top:1px solid #e0e0e0;border-radius:0 0 12px 12px;">
+      <small class="text-muted">{{ task.created_at|date:"M d, Y" }}</small>
+      <div>
+        <a href="{% url 'edit_task' task.id %}" class="btn btn-outline-warning btn-sm me-1">Edit</a>
+        <a href="#" class="btn btn-outline-danger btn-sm"
+           data-bs-toggle="modal"
+           data-bs-target="#deleteModal{{ task.id }}">Delete</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteModal{{ task.id }}" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content" style="border-radius:12px;">
+        <div class="modal-header" style="border-bottom:1px solid #e0e0e0;">
+          <h5 class="modal-title">Delete Task</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          Are you sure you want to delete <strong>{{ task.title }}</strong>?
+        </div>
+        <div class="modal-footer" style="border-top:1px solid #e0e0e0;">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <a href="{% url 'delete_task' task.id %}" class="btn btn-danger">Yes, Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% empty %}
+  <div style="text-align:center;padding:4rem 2rem;color:#6c757d;">
+    <div style="font-size:48px;margin-bottom:1rem;">📋</div>
+    <h5>No tasks yet</h5>
+    <p>Click "+ Add Task" to get started.</p>
+  </div>
+  {% endfor %}
+
+</div>
+{% endblock %}

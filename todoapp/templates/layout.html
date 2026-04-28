@@ -1,0 +1,14 @@
+{% load django_bootstrap5 %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Default Title{% endblock %}</title>
+    {% bootstrap_css %}
+</head>
+<body>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    {% bootstrap_javascript %}
+</body>
+</html>

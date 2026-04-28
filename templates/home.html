@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div style="min-height:80vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
+  <div style="text-align:center;max-width:480px;">
+    <div style="font-size:48px;margin-bottom:1rem;">📋</div>
+    <h1 style="font-size:2rem;font-weight:600;margin-bottom:0.5rem;">Welcome to TaskFlow</h1>
+    <p style="color:#6c757d;font-size:1.1rem;margin-bottom:2rem;">Stay organized. Manage your tasks and get things done.</p>
+    <a href="{% url 'add_task_page' %}" class="btn btn-primary btn-lg px-5">Get Started</a>
+  </div>
+</div>
+{% endblock %}
